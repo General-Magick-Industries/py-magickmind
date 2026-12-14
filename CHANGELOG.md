@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- **BREAKING (v2 RLM builder):** `RLM` fields were renamed to match the Reason
+  API wire format — `decomposer_model` → `main_model_config`, `leaf_model` →
+  `sub_model_config`, and `max_depth` → `max_iterations` — and the
+  `__post_init__` validation guard was removed. This supersedes the Phase 5
+  (MM-87) names; code that adopted them must update. v2 Reason is still
+  pre-release.
+
 ## [0.4.1] - 2026-06-09
 
 ### Fixed

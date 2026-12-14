@@ -188,6 +188,10 @@ uv run python examples/reason_singular_rlm.py
 Direct Cortex v2 Reason API call with a Lambda RLM node (map-reduce style
 decomposition for long-document reasoning).
 
+> **Forward-looking sample.** Lambda nodes are not yet accepted by the API edge,
+> so this example returns an opaque validation error today. It documents the
+> Lambda wire shape ahead of edge support, not a working call.
+
 ```bash
 uv run python examples/reason_singular_lambda.py
 ```

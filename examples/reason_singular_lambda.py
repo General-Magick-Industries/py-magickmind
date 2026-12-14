@@ -1,5 +1,10 @@
 """Cortex v2 Reason example: Singular Lambda RLM.
 
+NOTE: Lambda nodes are not yet accepted by the API edge (see
+docs/resources/reason_v2.md and the launch checklist). Running this today yields
+an opaque validation error from the edge — it is a forward-looking sample of the
+Lambda wire shape, not a working call yet.
+
 Set:
     export MAGICKMIND_API_KEY="sk-..."
     export MAGICKMIND_BASE_URL="https://api.magickmind.ai"  # optional

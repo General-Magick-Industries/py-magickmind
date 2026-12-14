@@ -5,6 +5,10 @@ RPS, latency percentiles (p50/p95/p99), time-to-first-event for streaming,
 and an error breakdown (429 vs 5xx vs other). Used for the launch-readiness
 runs described in docs/reason/checklist.md.
 
+Cost note: `total_cost_usd` is captured for non-streaming runs only. The
+streaming path reports no per-request cost, so a `--stream` run shows no total
+rather than $0 — run a non-streaming pass when you need the cost figure.
+
 WARNING: every request spends real LLM credits against the target
 environment. Point this at staging unless you are intentionally load-testing
 production, and keep --max-tokens low.
@@ -162,6 +166,9 @@ async def run_one(
                     ttfe_s=ttfe,
                     error=f"reason_failed: {failed_event.error_code or failed_event.message}",
                 )
+            # No cost_usd on the streaming path: the reason.completed SSE event's
+            # usage is not parsed here, so cost is reported for non-streaming runs
+            # only (see the module docstring). ttfe is the streaming-only signal.
             return RequestResult(
                 ok=True, latency_s=time.monotonic() - start, ttfe_s=ttfe
             )

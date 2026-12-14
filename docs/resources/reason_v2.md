@@ -34,12 +34,11 @@ as a stream of typed progress events.
 ## Quick Start
 
 ```python
-from magick_mind import MagickMind
+from magick_mind import Client
 
-client = MagickMind(
+client = Client(
+    api_key="sk-...",
     base_url="https://api.magickmind.ai",
-    email="user@example.com",
-    password="password",
 )
 
 # Simplest call: a single message against a single model
@@ -52,8 +51,10 @@ print(response.text_answer)   # "Paris is the capital of France."
 print(response.usage.output_tokens)
 ```
 
-`client.reason` is a convenience alias for `client.v2.reason`. Both are the same
-resource and accept the same arguments.
+The standalone `Client` authenticates with a v2 API key — the only identity the
+wire format below uses — and exposes `reason` directly. The full `MagickMind(...)`
+client (email/password JWT) exposes the same resource at `client.v2.reason`; both
+accept the same arguments.
 
 > Reason calls are **async** — `await` them inside an event loop.
 
@@ -393,7 +394,9 @@ A single JSON object. **Fields whose value is `null` are omitted.** At least one
 ```
 
 If only `message` is sent, it is expanded to
-`"messages": [{"role": "user", "content": "<message>"}]`.
+`"messages": [{"role": "user", "content": "<message>"}]`. The SDK sends **both**
+fields in that case — the raw `message` string and the expanded `messages` array
+— so a body built from `message=` carries both keys, not `messages` alone.
 
 ### Algorithm wire shapes
 
